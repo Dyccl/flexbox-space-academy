@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flexbox Space Academy - an interactive CSS Flexbox learning game.">
+  <title>Flexbox Space Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" id="top" aria-label="Flexbox Space Academy home">
+      <span class="brand-icon">🚀</span>
+      <span><strong>Flexbox</strong><small>Space Academy</small></span>
+    </a>
+    <div class="stats" aria-label="Game statistics">
+      <span>Level <strong id="levelCounter">1 / 8</strong></span>
+      <span>Score <strong id="scoreDisplay">0</strong></span>
+      <span>Attempts <strong id="attemptsDisplay">0</strong></span>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="sidebar" aria-label="Mission navigation">
+      <p class="eyebrow">MISSION MAP</p>
+      <h2>Training Levels</h2>
+      <div id="levelButtons" class="level-buttons"></div>
+
+      <section class="progress-card" aria-label="Course progress">
+        <div class="progress-copy"><span>Course progress</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <button id="resetProgressBtn" class="text-button" type="button">Reset saved progress</button>
+      </section>
+    </aside>
+
+    <section class="game-area">
+      <header class="mission-header">
+        <div>
+          <p class="eyebrow" id="missionLabel">MISSION 01</p>
+          <h1 id="missionTitle">Launch Formation</h1>
+          <p id="missionInstruction" class="mission-instruction"></p>
+        </div>
+        <div id="missionBadge" class="mission-badge">New mission</div>
+      </header>
+
+      <div class="game-layout">
+        <section class="control-panel" aria-labelledby="controlsTitle">
+          <div class="panel-heading">
+            <strong>CSS Controls</strong>
+            <small>Choose Flexbox values</small>
+          </div>
+          <h2 id="controlsTitle" class="sr-only">Flexbox controls</h2>
+
+          <label class="control-field">
+            <span>flex-direction</span>
+            <select id="flexDirection">
+              <option value="row">row</option>
+              <option value="row-reverse">row-reverse</option>
+              <option value="column">column</option>
+              <option value="column-reverse">column-reverse</option>
+            </select>
+          </label>
+
+          <label class="control-field">
+            <span>justify-content</span>
+            <select id="justifyContent">
+              <option value="flex-start">flex-start</option>
+              <option value="center">center</option>
+              <option value="flex-end">flex-end</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+              <option value="space-evenly">space-evenly</option>
+            </select>
+          </label>
+
+          <label class="control-field">
+            <span>align-items</span>
+            <select id="alignItems">
+              <option value="stretch">stretch</option>
+              <option value="flex-start">flex-start</option>
+              <option value="center">center</option>
+              <option value="flex-end">flex-end</option>
+            </select>
+          </label>
+
+          <label class="control-field">
+            <span>flex-wrap</span>
+            <select id="flexWrap">
+              <option value="nowrap">nowrap</option>
+              <option value="wrap">wrap</option>
+              <option value="wrap-reverse">wrap-reverse</option>
+            </select>
+          </label>
+
+          <div class="live-css" aria-label="Live CSS preview">
+            <code>
+              <span>.hangar {</span>
+              <span>&nbsp;&nbsp;display: flex;</span>
+              <span>&nbsp;&nbsp;flex-direction: <b id="cssDirection">row</b>;</span>
+              <span>&nbsp;&nbsp;justify-content: <b id="cssJustify">flex-start</b>;</span>
+              <span>&nbsp;&nbsp;align-items: <b id="cssAlign">stretch</b>;</span>
+              <span>&nbsp;&nbsp;flex-wrap: <b id="cssWrap">nowrap</b>;</span>
+              <span>}</span>
+            </code>
+          </div>
+
+          <div class="button-row">
+            <button id="checkBtn" class="primary-button" type="button">Check solution</button>
+            <button id="resetLevelBtn" class="secondary-button" type="button">Reset level</button>
+          </div>
+          <div id="feedback" class="feedback">Adjust the controls, then check your solution.</div>
+        </section>
+
+        <section class="board-section" aria-labelledby="boardTitle">
+          <div class="board-heading">
+            <div><p class="eyebrow">TRAINING HANGAR</p><h2 id="boardTitle">Live Flex Container</h2></div>
+            <div class="legend"><span>◌ targets</span><span>● ships</span></div>
+          </div>
+
+          <div class="board-scroll">
+            <div class="game-board" id="gameBoard">
+              <div id="targetLayer" class="target-layer" aria-hidden="true"></div>
+              <div id="flexContainer" class="flex-container"></div>
+            </div>
+          </div>
+          <p class="board-note">The hangar remains 620 × 420 pixels at every screen size so every mission keeps the same solution.</p>
+        </section>
+      </div>
+
+      <section class="tip-card">
+        <div><p class="eyebrow">CADET TIP</p><h2 id="tipTitle"></h2></div>
+        <p id="tipText"></p>
+      </section>
+    </section>
+  </main>
+
+  <div id="successModal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="success-icon">✨</div>
+      <p class="eyebrow">MISSION COMPLETE</p>
+      <h2 id="modalTitle">Perfect formation!</h2>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button id="nextLevelBtn" class="primary-button" type="button">Next mission</button>
+        <button id="stayBtn" class="secondary-button" type="button">Stay here</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Flexbox Space Academy · HTML, CSS & vanilla JavaScript</p>
+    <p>No external JavaScript libraries.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
